@@ -1,0 +1,85 @@
+<div class="form-dialog">
+  <div class="dialog-header">
+    <div class="dialog-icon-wrap">
+      <mat-icon>{{ isEditMode ? 'edit' : 'person_add' }}</mat-icon>
+    </div>
+    <div>
+      <h2>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h2>
+      <p class="dialog-subtitle">{{ isEditMode ? 'Update the student details below' : 'Fill in the student information' }}</p>
+    </div>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="studentForm">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Full Name</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="name" placeholder="John Doe">
+          <mat-error *ngIf="studentForm.get('name')?.hasError('required')">Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Email Address</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput formControlName="email" type="email" placeholder="john@example.com">
+          <mat-error *ngIf="studentForm.get('email')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="studentForm.get('email')?.hasError('email')">Invalid email format</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Mobile Number</mat-label>
+          <mat-icon matPrefix>phone</mat-icon>
+          <input matInput formControlName="mobileNumber" placeholder="1234567890">
+          <mat-error *ngIf="studentForm.get('mobileNumber')?.hasError('required')">Mobile is required</mat-error>
+          <mat-error *ngIf="studentForm.get('mobileNumber')?.hasError('pattern')">Must be 10 digits</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Date of Birth</mat-label>
+          <input matInput type="date" formControlName="dateOfBirth">
+          <mat-error *ngIf="studentForm.get('dateOfBirth')?.hasError('required')">DOB is required</mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Address</mat-label>
+        <mat-icon matPrefix>location_on</mat-icon>
+        <textarea matInput formControlName="address" rows="3" placeholder="123 Main St..."></textarea>
+        <mat-error *ngIf="studentForm.get('address')?.hasError('required')">Address is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Enroll in Courses</mat-label>
+        <mat-icon matPrefix>library_books</mat-icon>
+        <mat-select formControlName="courses" multiple [compareWith]="compareCourses">
+          <mat-option *ngFor="let course of availableCourses" [value]="course">
+            {{ course.courseName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="gender-section">
+        <label class="gender-label">Gender</label>
+        <mat-radio-group formControlName="gender" color="primary" class="gender-group">
+          <mat-radio-button value="Male">Male</mat-radio-button>
+          <mat-radio-button value="Female">Female</mat-radio-button>
+          <mat-radio-button value="Other">Other</mat-radio-button>
+        </mat-radio-group>
+        <mat-error *ngIf="studentForm.get('gender')?.touched && studentForm.get('gender')?.hasError('required')" class="gender-error">
+          Gender is required
+        </mat-error>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button class="cancel-btn" (click)="onCancel()">Cancel</button>
+    <button mat-raised-button class="submit-btn" [disabled]="studentForm.invalid" (click)="onSubmit()">
+      <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+      {{ isEditMode ? 'Update' : 'Save' }}
+    </button>
+  </mat-dialog-actions>
+</div>

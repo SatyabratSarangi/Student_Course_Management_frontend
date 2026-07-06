@@ -1,0 +1,104 @@
+<div class="student-page fade-in">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-left">
+      <div class="header-icon-wrap">
+        <mat-icon>people</mat-icon>
+      </div>
+      <div>
+        <h1>Students</h1>
+        <p class="header-subtitle">Manage student records and enrollments</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button class="action-btn export-btn" (click)="exportExcel()">
+        <mat-icon>table_view</mat-icon>
+        <span>Excel</span>
+      </button>
+      <button mat-raised-button class="action-btn export-btn pdf-btn" (click)="exportPDF()">
+        <mat-icon>picture_as_pdf</mat-icon>
+        <span>PDF</span>
+      </button>
+      <button mat-raised-button class="action-btn add-btn" (click)="openAddForm()">
+        <mat-icon>add</mat-icon>
+        <span>Add Student</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Data Card -->
+  <mat-card class="data-card glass-card">
+    <!-- Search Bar -->
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search students...</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Search by name, email, mobile..." #input>
+      </mat-form-field>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="cell-name">
+              <div class="avatar">{{ row.name?.charAt(0) }}</div>
+              <span>{{ row.name }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="cell-email">{{ row.email }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="mobileNumber">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Mobile</th>
+          <td mat-cell *matCellDef="let row">{{ row.mobileNumber }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="gender">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Gender</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="badge" [ngClass]="{'badge-male': row.gender === 'Male', 'badge-female': row.gender === 'Female', 'badge-other': row.gender === 'Other'}">
+              {{ row.gender }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="dateOfBirth">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Date of Birth</th>
+          <td mat-cell *matCellDef="let row">{{ row.dateOfBirth | date:'mediumDate' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button class="edit-btn" matTooltip="Edit" (click)="openEditForm(row); $event.stopPropagation()">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button class="delete-btn" matTooltip="Delete" (click)="deleteStudent(row.studentId); $event.stopPropagation()">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openStudentDetails(row)" class="clickable-row"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data-cell" colspan="6">
+            <mat-icon>search_off</mat-icon>
+            <span>No students found matching "{{ input.value }}"</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </mat-card>
+</div>

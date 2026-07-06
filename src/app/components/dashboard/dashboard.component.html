@@ -1,0 +1,85 @@
+<div class="dashboard-page fade-in">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Overview of system statistics and current enrollment metrics.</p>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+
+  <div class="stats-grid" *ngIf="!isLoading && stats">
+    <!-- Card 1 -->
+    <div class="stat-card">
+      <div class="stat-card-header">
+        <div class="stat-icon-wrapper primary-light">
+          <mat-icon class="primary">people</mat-icon>
+        </div>
+        <div class="trend-badge positive">
+          <mat-icon>trending_up</mat-icon>
+          <span>+5%</span>
+        </div>
+      </div>
+      <div class="stat-card-body">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value">{{ stats.totalStudents | number }}</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="stat-card">
+      <div class="stat-card-header">
+        <div class="stat-icon-wrapper accent-light">
+          <mat-icon class="accent">library_books</mat-icon>
+        </div>
+        <div class="trend-badge positive">
+          <mat-icon>trending_up</mat-icon>
+          <span>+2%</span>
+        </div>
+      </div>
+      <div class="stat-card-body">
+        <div class="stat-label">Total Courses</div>
+        <div class="stat-value">{{ stats.totalCourses | number }}</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="stat-card">
+      <div class="stat-card-header">
+        <div class="stat-icon-wrapper neutral-light">
+          <mat-icon class="neutral">face</mat-icon>
+        </div>
+        <div class="trend-badge positive">
+          <mat-icon>trending_up</mat-icon>
+          <span>+4%</span>
+        </div>
+      </div>
+      <div class="stat-card-body">
+        <div class="stat-label">Total Male Students</div>
+        <div class="stat-value">{{ stats.totalMaleStudents | number }}</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="stat-card">
+      <div class="stat-card-header">
+        <div class="stat-icon-wrapper neutral-light">
+          <mat-icon class="neutral">face_3</mat-icon>
+        </div>
+        <div class="trend-badge positive">
+          <mat-icon>trending_up</mat-icon>
+          <span>+6%</span>
+        </div>
+      </div>
+      <div class="stat-card-body">
+        <div class="stat-label">Total Female Students</div>
+        <div class="stat-value">{{ stats.totalFemaleStudents | number }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-placeholder">
+    <mat-icon>bar_chart</mat-icon>
+    <p>Detailed Analytics Chart Placeholder</p>
+  </div>
+</div>

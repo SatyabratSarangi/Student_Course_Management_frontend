@@ -1,0 +1,66 @@
+<div class="details-dialog">
+  <div class="dialog-header">
+    <div class="header-avatar">
+      {{ student.name.charAt(0) }}
+    </div>
+    <div class="header-info">
+      <h2>{{ student.name }}</h2>
+      <p class="subtitle">{{ student.email }}</p>
+    </div>
+    <button mat-icon-button (click)="close()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="details-content">
+    <div class="info-grid">
+      <div class="info-item">
+        <mat-icon>phone</mat-icon>
+        <div class="info-text">
+          <span class="label">Mobile Number</span>
+          <span class="value">{{ student.mobileNumber }}</span>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <mat-icon>cake</mat-icon>
+        <div class="info-text">
+          <span class="label">Date of Birth</span>
+          <span class="value">{{ student.dateOfBirth | date:'mediumDate' }}</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <mat-icon>wc</mat-icon>
+        <div class="info-text">
+          <span class="label">Gender</span>
+          <span class="value">{{ student.gender }}</span>
+        </div>
+      </div>
+
+      <div class="info-item full-width">
+        <mat-icon>location_on</mat-icon>
+        <div class="info-text">
+          <span class="label">Address</span>
+          <span class="value">{{ student.address }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="courses-section">
+      <h3>Enrolled Courses</h3>
+      
+      <div class="no-courses" *ngIf="!student.courses || student.courses.length === 0">
+        <mat-icon>info</mat-icon>
+        <p>This student is not enrolled in any courses yet.</p>
+      </div>
+
+      <mat-chip-set *ngIf="student.courses && student.courses.length > 0">
+        <mat-chip *ngFor="let course of student.courses" class="course-chip">
+          <mat-icon matChipAvatar>school</mat-icon>
+          {{ course.courseName }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </mat-dialog-content>
+</div>

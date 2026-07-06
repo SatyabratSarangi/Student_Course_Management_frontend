@@ -1,0 +1,75 @@
+<div class="app-layout">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #sidenav class="mobile-nav" [mode]="isMobile ? 'over' : 'side'" [opened]="!isMobile" [fixedInViewport]="isMobile">
+      <div class="sidebar mobile-sidebar">
+        <div class="user-profile">
+          <div class="avatar-circle large">
+            <img src="assets/admin-avatar.png" alt="Admin" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2NjYyIgZD0iTTEyIDJDMiAyIDIgMTIgMiAxMnMyIDEwIDEwIDEwIDEwLTEwIDEwLTEwUzIyIDIgMTIgMnptMCAzYzEuNjYgMCAzIDEuMzQgMyAzcy0xLjM0IDMtMyAzLTMtMS4zNC0zLTMgMS4zNC0zIDMtM3ptMCAxNC4yYy0yLjUgMC00LjcxLTEuMjgtNi0zLjIyLjAzLTEuOTkgNC0zLjA4IDYtMy4wOHMyLjk3IDEuMDkgNiAzLjA4Yy0xLjI5IDEuOTQtMy41IDMuMjItNiAzLjIyeiIvPjwvc3ZnPg=='">
+          </div>
+          <div class="user-info">
+            <h3>{{ getUsername() || 'SCMS Admin' }}</h3>
+            <p>Administrator</p>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" (click)="closeSidenav()">
+            <mat-icon>dashboard</mat-icon>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item" routerLink="/students" routerLinkActive="active" (click)="closeSidenav()">
+            <mat-icon>people</mat-icon>
+            <span>Students</span>
+          </a>
+          <a class="nav-item" routerLink="/courses" routerLinkActive="active" (click)="closeSidenav()">
+            <mat-icon>library_books</mat-icon>
+            <span>Courses</span>
+          </a>
+        </nav>
+
+        <div class="spacer"></div>
+
+        <button class="logout-btn" (click)="logout(); closeSidenav()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="layout-shell">
+      <header class="top-nav">
+        <button mat-icon-button class="menu-btn" *ngIf="isMobile" (click)="toggleSidenav()" aria-label="Open navigation menu">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+        <div class="logo-section">
+          <mat-icon class="logo-icon">school</mat-icon>
+          <span class="logo-text">Student Course Management</span>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="theme-toggle" (click)="toggleTheme()" matTooltip="Toggle theme">
+          <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </div>
+
+        <div class="profile-section">
+          <div class="avatar-circle">
+            <img src="assets/admin-avatar.png" alt="Admin" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2NjYyIgZD0iTTEyIDJDMiAyIDIgMTIgMiAxMnMyIDEwIDEwIDEwIDEwLTEwIDEwLTEwUzIyIDIgMTIgMnptMCAzYzEuNjYgMCAzIDEuMzQgMyAzcy0xLjM0IDMtMyAzLTMtMS4zNC0zLTMgMS4zNC0zIDMtM3ptMCAxNC4yYy0yLjUgMC00LjcxLTEuMjgtNi0zLjIyLjAzLTEuOTkgNC0zLjA4IDYtMy4wOHMyLjk3IDEuMDkgNiAzLjA4Yy0xLjI5IDEuOTQtMy41IDMuMjItNiAzLjIyeiIvPjwvc3ZnPg=='">
+          </div>
+          <button mat-stroked-button color="primary" *ngIf="showInstall" (click)="promptInstall()" style="margin-left:12px">
+            <mat-icon>get_app</mat-icon>
+            Install App
+          </button>
+        </div>
+      </header>
+
+      <div class="main-body">
+        <!-- Sidebar is provided by mat-sidenav above (works for both mobile and desktop). -->
+        <main class="content-area">
+          <router-outlet></router-outlet>
+        </main>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

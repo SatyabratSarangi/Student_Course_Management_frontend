@@ -1,0 +1,53 @@
+<div class="page-container fade-in">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-left">
+      <div class="header-icon-wrap">
+        <mat-icon>library_books</mat-icon>
+      </div>
+      <div>
+        <h1>Course Catalog</h1>
+        <p class="header-subtitle">Browse and manage available academic courses</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button class="action-btn add-btn" (click)="openAddForm()">
+        <mat-icon>add</mat-icon>
+        <span>New Course</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6]"></div>
+  </div>
+
+  <!-- Courses Grid -->
+  <div class="courses-grid" *ngIf="!isLoading">
+    <div class="course-card-wrapper slide-up" *ngFor="let course of courses; let i = index" [style.animation-delay]="(i * 0.1) + 's'">
+      <mat-card class="course-card glass-card">
+        <div class="card-gradient-top"></div>
+        <mat-card-header>
+          <div class="course-icon-bg">
+            <mat-icon>school</mat-icon>
+          </div>
+          <mat-card-title>{{ course.courseName }}</mat-card-title>
+          <mat-card-subtitle>Course ID: {{ course.courseId }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="course-desc">{{ course.courseDescription }}</p>
+        </mat-card-content>
+        <div class="spacer"></div>
+        <mat-card-actions class="card-actions">
+          <button mat-icon-button class="edit-btn" matTooltip="Edit Course" (click)="openEditForm(course)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button class="delete-btn" matTooltip="Delete Course" (click)="deleteCourse(course.courseId)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

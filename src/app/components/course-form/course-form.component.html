@@ -1,0 +1,37 @@
+<div class="form-dialog">
+  <div class="dialog-header">
+    <div class="dialog-icon-wrap">
+      <mat-icon>{{ isEditMode ? 'edit' : 'add_box' }}</mat-icon>
+    </div>
+    <div>
+      <h2>{{ isEditMode ? 'Edit Course' : 'Add New Course' }}</h2>
+      <p class="dialog-subtitle">{{ isEditMode ? 'Update the course details below' : 'Fill in the course information' }}</p>
+    </div>
+  </div>
+
+  <mat-dialog-content>
+    <form [formGroup]="courseForm">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Course Name</mat-label>
+        <mat-icon matPrefix>school</mat-icon>
+        <input matInput formControlName="courseName" placeholder="e.g. Computer Science 101">
+        <mat-error *ngIf="courseForm.get('courseName')?.hasError('required')">Course name is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Course Description</mat-label>
+        <mat-icon matPrefix>description</mat-icon>
+        <textarea matInput formControlName="courseDescription" rows="4" placeholder="Brief description of the course..."></textarea>
+        <mat-error *ngIf="courseForm.get('courseDescription')?.hasError('required')">Course description is required</mat-error>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button class="cancel-btn" (click)="onCancel()">Cancel</button>
+    <button mat-raised-button class="submit-btn" [disabled]="courseForm.invalid" (click)="onSubmit()">
+      <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+      {{ isEditMode ? 'Update' : 'Save' }}
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,14 @@
+<div class="confirm-dialog">
+  <div class="confirm-icon-wrap">
+    <mat-icon>warning_amber</mat-icon>
+  </div>
+  <h2>Confirm Action</h2>
+  <p>{{ data.message }}</p>
+  <div class="confirm-actions">
+    <button mat-button class="cancel-btn" (click)="onCancel()">Cancel</button>
+    <button mat-raised-button class="confirm-btn" (click)="onConfirm()">
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
+  </div>
+</div>
